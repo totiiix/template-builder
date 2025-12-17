@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Feature flags configuration for gradual feature rollout and A/B testing",
+  "version": "1.0.0",
+  "lastUpdated": "2025-01-17T00:00:00Z",
+  "environment": "production",
+
+  "features": {
+    "newDashboard": {
+      "enabled": true,
+      "description": "New redesigned dashboard UI",
+      "rolloutPercentage": 50,
+      "enabledFor": {
+        "userIds": ["user-123", "user-456"],
+        "emails": ["beta@example.com"],
+        "groups": ["beta-testers", "employees"]
+      },
+      "createdAt": "2025-01-10T00:00:00Z",
+      "createdBy": "product-team",
+      "jiraTicket": "PROJ-123"
+    },
+
+    "aiAssistant": {
+      "enabled": false,
+      "description": "AI-powered chat assistant",
+      "rolloutPercentage": 0,
+      "enabledFor": {
+        "userIds": [],
+        "emails": [],
+        "groups": []
+      },
+      "createdAt": "2025-01-15T00:00:00Z",
+      "createdBy": "engineering-team"
+    },
+
+    "darkMode": {
+      "enabled": true,
+      "description": "Dark mode theme",
+      "rolloutPercentage": 100,
+      "enabledFor": {
+        "all": true
+      },
+      "createdAt": "2024-12-01T00:00:00Z",
+      "createdBy": "design-team"
+    },
+
+    "experimentalSearch": {
+      "enabled": true,
+      "description": "New search algorithm with AI ranking",
+      "rolloutPercentage": 10,
+      "variant": "experimentA",
+      "variants": {
+        "control": {
+          "percentage": 50,
+          "description": "Current search algorithm"
+        },
+        "experimentA": {
+          "percentage": 25,
+          "description": "AI-powered ranking"
+        },
+        "experimentB": {
+          "percentage": 25,
+          "description": "Hybrid approach"
+        }
+      },
+      "metrics": {
+        "successMetric": "search_conversion_rate",
+        "secondaryMetrics": ["time_to_result", "user_satisfaction"]
+      },
+      "createdAt": "2025-01-12T00:00:00Z",
+      "expectedEndDate": "2025-02-12T00:00:00Z"
+    }
+  },
+
+  "killSwitches": {
+    "payments": {
+      "enabled": true,
+      "description": "Emergency kill switch for payment processing",
+      "reason": null,
+      "disabledAt": null,
+      "disabledBy": null
+    },
+    "emailNotifications": {
+      "enabled": true,
+      "description": "Emergency kill switch for email sending",
+      "reason": null,
+      "disabledAt": null,
+      "disabledBy": null
+    }
+  },
+
+  "config": {
+    "refreshInterval": 60000,
+    "evaluationMode": "server",
+    "analytics": {
+      "trackFeatureUsage": true,
+      "trackVariantExposure": true
+    }
+  }
+}
