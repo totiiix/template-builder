@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "Your Project Name",
+    "description": "Brief project description",
+    "version": "0.1.0"
+  },
+  "preferences": {
+    "language": "en",
+    "commitStyle": "conventional",
+    "testRunner": "vitest",
+    "linter": "eslint",
+    "formatter": "prettier"
+  },
+  "agents": {
+    "autoDelegate": true,
+    "preferredModel": "sonnet",
+    "activeAgents": [
+      "product-manager",
+      "tech-lead",
+      "senior-developer",
+      "ui-ux-designer",
+      "security-engineer",
+      "qa-engineer",
+      "devops-engineer"
+    ]
+  },
+  "features": {
+    "analytics": false,
+    "authentication": false,
+    "payments": false,
+    "i18n": false,
+    "testing": true,
+    "accessibility": true
+  },
+  "quality": {
+    "enforceChecklists": true,
+    "requireTests": true,
+    "minCoverage": 80,
+    "accessibilityLevel": "WCAG-AA"
+  }
+}
